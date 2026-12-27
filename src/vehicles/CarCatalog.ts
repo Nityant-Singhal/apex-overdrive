@@ -1,3 +1,8 @@
+/*
+ * Built by Nityant Singhal — © 2026 Nityant Singhal. All Rights Reserved.
+ * Source: https://github.com/Nityant-Singhal/apex-overdrive
+ */
+
 import type { CarSpec, EffectiveCarStats, UpgradeLevels } from '../types/CarTypes';
 import type { CarCustomization } from '../types/SaveTypes';
 

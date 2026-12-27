@@ -1,3 +1,8 @@
+/*
+ * Built by Nityant Singhal — © 2026 Nityant Singhal. All Rights Reserved.
+ * Source: https://github.com/Nityant-Singhal/apex-overdrive
+ */
+
 import { TimeScale } from './TimeScale';
 
 export const FIXED_DT = 1 / 60;

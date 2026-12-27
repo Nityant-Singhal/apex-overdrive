@@ -1,7 +1,7 @@
 {
-  "name": "APEX OVERDRIVE",
+  "name": "APEX OVERDRIVE — Built by Nityant Singhal",
   "short_name": "APEX",
-  "description": "Sub-100 MB cross-platform 3D arcade hypercar racing game with 4-tier nitro, TouchDrive & Manual controls, 12 cars, 6 global circuits, and offline PWA support.",
+  "description": "Built by Nityant Singhal. Sub-100 MB cross-platform 3D arcade hypercar racing game with 4-tier nitro, TouchDrive & Manual controls, 12 cars, 6 global circuits, and offline PWA support.",
   "start_url": "./",
   "display": "fullscreen",
   "orientation": "landscape",

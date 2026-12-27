@@ -1,3 +1,8 @@
+/*
+ * Built by Nityant Singhal — © 2026 Nityant Singhal. All Rights Reserved.
+ * Source: https://github.com/Nityant-Singhal/apex-overdrive
+ */
+
 export type ControlMode = 'TOUCHDRIVE' | 'MANUAL_KEYS' | 'MANUAL_TOUCH' | 'MANUAL_TILT';
 
 export interface InputFrame {

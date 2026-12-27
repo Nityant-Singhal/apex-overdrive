@@ -1,5 +1,12 @@
 {
   "name": "apex-overdrive-pwa",
+  "author": "Nityant Singhal (https://github.com/Nityant-Singhal)",
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://nityant-singhal.github.io/apex-overdrive/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Nityant-Singhal/apex-overdrive.git"
+  },
   "private": true,
   "version": "2.0.0",
   "type": "module",

@@ -1,3 +1,8 @@
+/*
+ * Built by Nityant Singhal — © 2026 Nityant Singhal. All Rights Reserved.
+ * Source: https://github.com/Nityant-Singhal/apex-overdrive
+ */
+
 import type { TrackDefinition } from '../types/TrackTypes';
 import { GOLDEN_BAY } from './tracks/goldenBay';
 import { GIZA_SANDS } from './tracks/gizaSands';

@@ -1,3 +1,8 @@
+/*
+ * Built by Nityant Singhal — © 2026 Nityant Singhal. All Rights Reserved.
+ * Source: https://github.com/Nityant-Singhal/apex-overdrive
+ */
+
 import { CAR_CATALOG, defaultCustomization, defaultUpgrades, getCarSpec, getUpgradeCost } from '../vehicles/CarCatalog';
 import type { CarCustomization, PlayerProfile, PlayerSettings } from '../types/SaveTypes';
 import type { UpgradeLevels } from '../types/CarTypes';

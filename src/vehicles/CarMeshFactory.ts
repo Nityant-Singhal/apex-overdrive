@@ -1,3 +1,8 @@
+/*
+ * Built by Nityant Singhal — © 2026 Nityant Singhal. All Rights Reserved.
+ * Source: https://github.com/Nityant-Singhal/apex-overdrive
+ */
+
 import * as THREE from 'three';
 import type { CarSpec, NitroTier } from '../types/CarTypes';
 import type { CarCustomization } from '../types/SaveTypes';

@@ -1,3 +1,8 @@
+/*
+ * Built by Nityant Singhal — © 2026 Nityant Singhal. All Rights Reserved.
+ * Source: https://github.com/Nityant-Singhal/apex-overdrive
+ */
+
 import { ACCENT_PRESETS, CAR_CATALOG, PAINT_PRESETS, classColor, computeEffectiveStats, getCarSpec, getUpgradeCost } from '../vehicles/CarCatalog';
 import { TRACK_REGISTRY, getTrackDefinition } from '../track/TrackRegistry';
 import { CAREER_EVENTS } from '../modes/CareerData';
@@ -7,6 +12,7 @@ import type { TimeOfDay } from '../types/TrackTypes';
 import type { UpgradeLevels } from '../types/CarTypes';
 import type { LiveryType, PaintFinish } from '../types/SaveTypes';
 import { HUDRenderer } from './HUDRenderer';
+import { CREATOR_ATTRIBUTION } from '../core/CreatorAttribution';
 
 type Screen = 'INTRO' | 'MENU' | 'GARAGE' | 'QUICK_RACE' | 'CAREER' | 'SETTINGS' | 'ONBOARDING' | 'PAUSE' | 'RESULTS';
 
@@ -106,7 +112,7 @@ export class UIManager {
     this.layer.innerHTML = `
       <div class="intro-screen pointer">
         <div class="intro-bar top">
-          <span>APEX MOTORSPORT STUDIO</span>
+          <span>${CREATOR_ATTRIBUTION.credit.toUpperCase()}</span>
           <button class="btn" id="skip-intro">SKIP</button>
         </div>
         <div class="intro-center">
@@ -122,7 +128,7 @@ export class UIManager {
         </div>
         <div class="intro-bar bot">
           <span>WEBGL2 • 60 HZ ARCADE SOLVER</span>
-          <span>100% PROCEDURAL SHADERS & SYNTH AUDIO</span>
+          <span>${CREATOR_ATTRIBUTION.notice.toUpperCase()}</span>
         </div>
       </div>
     `;
@@ -150,7 +156,7 @@ export class UIManager {
       <div class="menu-shell">
         <div class="topbar pointer">
           <div style="display:flex;gap:8px;align-items:center;">
-            <div class="glass pill"><span class="display-title gold">APEX</span><span>|</span><span>WORLD SERIES</span></div>
+            <div class="glass pill"><span class="display-title gold">APEX</span><span>|</span><span>${CREATOR_ATTRIBUTION.credit.toUpperCase()}</span></div>
             <div class="glass pill"><span class="gold">${p.totalWins} WINS</span><span>•</span><span>${p.totalKnockdowns} KO</span></div>
           </div>
           <div style="display:flex;gap:8px;align-items:center;">
@@ -516,6 +522,9 @@ export class UIManager {
           </div>
           <textarea id="s-code" placeholder="Paste or copy save transfer code here..." style="width:100%;height:56px;margin-top:8px;background:rgba(0,0,0,0.4);color:#e2e8f0;border:1px solid rgba(255,255,255,0.16);padding:8px;font-size:11px;"></textarea>
           <div id="s-msg" style="font-size:11px;color:#34d399;margin-top:6px;"></div>
+          <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.08);text-align:center;font-size:11px;color:#9aa6b8;letter-spacing:0.1em;">
+            ${CREATOR_ATTRIBUTION.notice} • <a href="${CREATOR_ATTRIBUTION.repoUrl}" target="_blank" rel="noopener" style="color:#2ec5ff;text-decoration:none;">GitHub</a>
+          </div>
         </div>
       </div>
     `;
@@ -640,6 +649,9 @@ export class UIManager {
             <button class="btn btn-primary" id="r-again">RACE AGAIN</button>
             <button class="btn" id="r-gar">GARAGE</button>
             <button class="btn" id="r-menu">MENU</button>
+          </div>
+          <div style="margin-top:12px;text-align:center;font-size:10px;letter-spacing:0.18em;color:#9aa6b8;">
+            ${CREATOR_ATTRIBUTION.notice.toUpperCase()}
           </div>
         </div>
       </div>

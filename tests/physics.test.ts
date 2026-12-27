@@ -1,3 +1,8 @@
+/*
+ * Built by Nityant Singhal — © 2026 Nityant Singhal. All Rights Reserved.
+ * Source: https://github.com/Nityant-Singhal/apex-overdrive
+ */
+
 import { describe, expect, it } from 'vitest';
 import { SplineMath } from '../src/track/SplineMath';
 import { GOLDEN_BAY } from '../src/track/tracks/goldenBay';

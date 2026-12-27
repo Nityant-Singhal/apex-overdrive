@@ -1,3 +1,8 @@
+/*
+ * Built by Nityant Singhal — © 2026 Nityant Singhal. All Rights Reserved.
+ * Source: https://github.com/Nityant-Singhal/apex-overdrive
+ */
+
 import type { CarRuntimeState } from '../types/CarTypes';
 import type { InputFrame } from '../types/InputTypes';
 import type { AIDifficulty } from '../types/RaceTypes';

@@ -1,6 +1,14 @@
+/*
+ * Built by Nityant Singhal — © 2026 Nityant Singhal. All Rights Reserved.
+ * Source: https://github.com/Nityant-Singhal/apex-overdrive
+ */
+
 import './ui/styles.css';
+import { printCreatorBanner } from './core/CreatorAttribution';
 import { RaceDirector } from './modes/RaceDirector';
 import { UIManager } from './ui/UIManager';
+
+printCreatorBanner();
 
 const webglRoot = document.getElementById('webgl-root')!;
 const uiRoot = document.getElementById('ui-root')!;

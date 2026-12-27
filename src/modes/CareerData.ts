@@ -1,3 +1,8 @@
+/*
+ * Built by Nityant Singhal — © 2026 Nityant Singhal. All Rights Reserved.
+ * Source: https://github.com/Nityant-Singhal/apex-overdrive
+ */
+
 import type { AIDifficulty, CareerEventDef, RaceMode } from '../types/RaceTypes';
 import type { TimeOfDay } from '../types/TrackTypes';
 

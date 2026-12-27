@@ -1,3 +1,8 @@
+/*
+ * Built by Nityant Singhal — © 2026 Nityant Singhal. All Rights Reserved.
+ * Source: https://github.com/Nityant-Singhal/apex-overdrive
+ */
+
 export type CarClass = 'D' | 'C' | 'B' | 'A' | 'S';
 export type NitroTier = 'NONE' | 'YELLOW' | 'ORANGE' | 'BLUE' | 'SHOCKWAVE';
 export type SurfaceType = 'TARMAC' | 'OFFROAD' | 'COBBLE' | 'WATER' | 'BOOST_PAD';

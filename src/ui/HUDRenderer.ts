@@ -1,5 +1,11 @@
+/*
+ * Built by Nityant Singhal — © 2026 Nityant Singhal. All Rights Reserved.
+ * Source: https://github.com/Nityant-Singhal/apex-overdrive
+ */
+
 import type { HudTelemetry } from '../types/RaceTypes';
 import type { RaceDirector } from '../modes/RaceDirector';
+import { CREATOR_ATTRIBUTION } from '../core/CreatorAttribution';
 
 function fmtTime(ms: number): string {
   const s = Math.max(0, ms / 1000);
@@ -153,6 +159,10 @@ export class HUDRenderer {
           isSW ? '#f0abfc' : t.nitroTier === 'BLUE' ? '#2ec5ff' : '#f3f5f8'
         };text-shadow:0 6px 24px rgba(0,0,0,0.85);">${speed}</div>
         <div style="font-size:11px;font-weight:800;letter-spacing:0.24em;color:#cbd5e1;">${t.displayUnit} • ${t.fps} FPS</div>
+      </div>
+
+      <div style="position:absolute;bottom:14px;left:18px;font-size:10px;font-weight:700;letter-spacing:0.2em;color:rgba(243,245,248,0.42);pointer-events:none;text-shadow:0 1px 4px rgba(0,0,0,0.8);">
+        ${CREATOR_ATTRIBUTION.credit.toUpperCase()}
       </div>
 
       ${
