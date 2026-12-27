@@ -1,0 +1,28 @@
+{
+  "name": "APEX OVERDRIVE",
+  "short_name": "APEX",
+  "description": "Sub-100 MB cross-platform 3D arcade hypercar racing game with 4-tier nitro, TouchDrive & Manual controls, 12 cars, 6 global circuits, and offline PWA support.",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#070910",
+  "theme_color": "#26C6DA",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
