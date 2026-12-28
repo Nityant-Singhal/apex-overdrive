@@ -102,6 +102,7 @@ export class AIDriver {
       cameraCyclePressed: false,
       pausePressed: false,
       resetPressed: false,
+      overdriveHackPressed: false,
     };
   }
 }

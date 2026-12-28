@@ -24,6 +24,7 @@ const IDLE: InputFrame = {
   cameraCyclePressed: false,
   pausePressed: false,
   resetPressed: false,
+  overdriveHackPressed: false,
 };
 
 describe('Master Spec Physics Verification (Chapter 16.2)', () => {

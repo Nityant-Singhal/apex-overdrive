@@ -81,6 +81,7 @@ export interface HudTelemetry {
   timeOfDayLabel: string;
   cameraMode: CameraMode;
   fps: number;
+  overdriveHackActive: boolean;
 }
 
 export interface RaceResultSummary {

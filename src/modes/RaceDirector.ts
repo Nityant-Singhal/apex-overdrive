@@ -88,6 +88,7 @@ export class RaceDirector {
   private calloutSeq = 1;
   private elapsedSec = 0;
   private finishNotified = false;
+  private matchHackActive = false;
   private projVec = new THREE.Vector3();
 
   onRaceFinish?: (summary: RaceResultSummary) => void;
@@ -239,6 +240,7 @@ export class RaceDirector {
     this.activeCallout = null;
     this.calloutTimer = 0;
     this.finishNotified = false;
+    this.matchHackActive = false;
     this.phase = 'COUNTDOWN';
     this.audio.setStem('RACE');
 
@@ -383,6 +385,19 @@ export class RaceDirector {
     if (rawInput.resetPressed) {
       player.state.lateralOffset = 0;
       player.state.lateralVel = 0;
+    }
+    if (rawInput.overdriveHackPressed && !this.matchHackActive) {
+      this.matchHackActive = true;
+      const pSpec = getCarSpec(this.params.carId);
+      player.stats = computeEffectiveStats(pSpec, { speed: 8, accel: 8, handling: 8, nitro: 8 });
+      player.state.nitro = 100;
+      this.audio.sfx?.playShockwave(this.audio.sfxVol);
+      this.cameraRig.addShake(0.32, 0.28);
+      this.particles.burst(player.state.pos.x, player.state.pos.y + 0.6, player.state.pos.z, '#e5b869', 30);
+      this.emitCallout('OVERDRIVE MAXED', 'gold', undefined, 'MAX STATS • ∞ BOOST');
+    }
+    if (this.matchHackActive) {
+      player.state.nitro = 100;
     }
 
     // TouchDrive steering override
@@ -720,6 +735,7 @@ export class RaceDirector {
       timeOfDayLabel: this.compiledTrack?.getTodLabel() ?? 'DAY',
       cameraMode: this.cameraRig.mode,
       fps: this.budget.fps,
+      overdriveHackActive: this.matchHackActive,
     };
   }
 

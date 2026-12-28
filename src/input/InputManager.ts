@@ -17,6 +17,7 @@ export class InputManager {
   private queuedCam = false;
   private queuedPause = false;
   private queuedReset = false;
+  private queuedOverdriveHack = false;
   private smoothedSteer = 0;
 
   touchActive = false;
@@ -29,6 +30,8 @@ export class InputManager {
       e.preventDefault();
     }
     if (e.repeat) return;
+    const tag = (e.target as HTMLElement | null)?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
     this.touchActive = false;
     this.keys.add(e.code);
 
@@ -58,6 +61,7 @@ export class InputManager {
     if (e.code === 'KeyV') this.queuedCam = true;
     if (e.code === 'Escape' || e.code === 'KeyP') this.queuedPause = true;
     if (e.code === 'KeyR') this.queuedReset = true;
+    if (e.code === 'KeyO') this.queuedOverdriveHack = true;
   };
 
   private onKeyUp = (e: KeyboardEvent) => { this.keys.delete(e.code); };
@@ -146,6 +150,7 @@ export class InputManager {
       cameraCyclePressed: this.queuedCam,
       pausePressed: this.queuedPause,
       resetPressed: this.queuedReset,
+      overdriveHackPressed: this.queuedOverdriveHack,
     };
 
     this.queuedBrakeDouble = false;
@@ -155,6 +160,7 @@ export class InputManager {
     this.queuedCam = false;
     this.queuedPause = false;
     this.queuedReset = false;
+    this.queuedOverdriveHack = false;
 
     return frame;
   }

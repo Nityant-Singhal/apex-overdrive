@@ -39,6 +39,7 @@ export class InterceptorAI {
       cameraCyclePressed: false,
       pausePressed: false,
       resetPressed: false,
+      overdriveHackPressed: false,
     };
   }
 }

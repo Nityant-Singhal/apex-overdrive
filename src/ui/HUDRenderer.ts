@@ -109,10 +109,12 @@ export class HUDRenderer {
           <div class="nitro-fill" style="width:${t.nitro.toFixed(1)}%;background:${barColor}"></div>
         </div>
         <div style="font-size:10px;font-weight:800;letter-spacing:0.22em;margin-top:4px;color:${
-          t.shockwaveReady ? '#f0abfc' : '#cbd5e1'
+          t.overdriveHackActive ? '#e5b869' : t.shockwaveReady ? '#f0abfc' : '#cbd5e1'
         }">
           ${
-            t.shockwaveReady
+            t.overdriveHackActive
+              ? '∞ OVERDRIVE MAX • UNLIMITED BOOST'
+              : t.shockwaveReady
               ? 'SHOCKWAVE READY — DOUBLE-TAP SHIFT'
               : t.nitroTier !== 'NONE'
               ? `${t.nitroTier} NITRO`

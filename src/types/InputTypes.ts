@@ -16,6 +16,7 @@ export interface InputFrame {
   cameraCyclePressed: boolean;
   pausePressed: boolean;
   resetPressed: boolean;
+  overdriveHackPressed: boolean;
 }
 
 export interface KeyBindings {
