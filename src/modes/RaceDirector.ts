@@ -676,7 +676,7 @@ export class RaceDirector {
       laps: 1,
       reverse: false,
       difficulty: 'EASY' as any,
-      timeOfDay: 'GOLDEN_HOUR',
+      timeOfDay: 'DAY',
     });
   }
 
