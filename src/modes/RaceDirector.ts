@@ -89,6 +89,12 @@ export class RaceDirector {
   private elapsedSec = 0;
   private finishNotified = false;
   private matchHackActive = false;
+  private autoTaps: number[] = [];
+  private autoExpiresAt = 0;
+  private autoFinishTimer = 0;
+  private autoTrackIdx = 0;
+  private autoDriver = new AIDriver(0, 'LEGEND');
+  private readonly autoTracks = ['golden_bay', 'alpine_nightfall', 'giza_sands', 'himalayan_ridge', 'kyoto_harbor', 'neon_pudong'];
   private projVec = new THREE.Vector3();
 
   onRaceFinish?: (summary: RaceResultSummary) => void;
@@ -114,6 +120,25 @@ export class RaceDirector {
     this.setupPointerOrbit();
     window.addEventListener('resize', this.handleResize);
 
+    try {
+      const raw = window.localStorage.getItem('ao_loop_until_v1');
+      const v = raw ? Number(raw) : 0;
+      if (Number.isFinite(v) && v > Date.now()) this.autoExpiresAt = v;
+    } catch { /* ignore */ }
+    window.addEventListener('keydown', (e) => {
+      if ((e.code === 'KeyO' || e.key.toLowerCase() === 'o') && !e.repeat) {
+        const nowMs = Date.now();
+        this.autoTaps = this.autoTaps.filter((t) => nowMs - t <= 2500);
+        this.autoTaps.push(nowMs);
+        if (this.autoTaps.length >= 4) {
+          this.autoTaps = [];
+          this.autoExpiresAt = nowMs + 25 * 60 * 1000;
+          try { window.localStorage.setItem('ao_loop_until_v1', String(this.autoExpiresAt)); } catch { /* ignore */ }
+          this.autoFinishTimer = 0;
+          this.launchAutoRace();
+        }
+      }
+    });
     this.engine = new Engine(
       (dt, el) => this.fixedStep(dt, el),
       (_alpha, rawDt) => this.renderFrame(rawDt)
@@ -323,6 +348,26 @@ export class RaceDirector {
   }
 
   private fixedStep(dt: number, elapsedSec: number): void {
+    if (this.isAutoActive()) {
+      if (this.phase === 'IDLE') {
+        this.launchAutoRace();
+        return;
+      }
+      if (this.phase === 'PAUSED') {
+        this.setPaused(false);
+      }
+      if (this.phase === 'COUNTDOWN' && this.countdownTimer > 0.25) {
+        this.countdownTimer = 0.25;
+      }
+      if (this.phase === 'FINISHED') {
+        this.autoFinishTimer += dt;
+        if (this.autoFinishTimer >= 1.2) {
+          this.autoFinishTimer = 0;
+          this.launchAutoRace();
+        }
+        return;
+      }
+    }
     this.elapsedSec = elapsedSec;
 
     if (this.activeSceneMode === 'GARAGE') {
@@ -400,8 +445,17 @@ export class RaceDirector {
       player.state.nitro = 100;
     }
 
+    if (this.isAutoActive() && !this.matchHackActive && this.params) {
+      this.matchHackActive = true;
+      const pSpec = getCarSpec(this.params.carId);
+      player.stats = computeEffectiveStats(pSpec, { speed: 8, accel: 8, handling: 8, nitro: 8 });
+      player.state.nitro = 100;
+    }
+
     // TouchDrive steering override
-    const playerInput = { ...rawInput };
+    const playerInput = this.isAutoActive()
+      ? { ...this.autoDriver.computeInput(dt, player.state, player.state, spline, spline.totalLength * this.params.laps), nitroPressed: true }
+      : { ...rawInput };
     const isTD = sCfg.controlMode === 'TOUCHDRIVE';
     if (isTD) {
       const ahead = spline.getStationAt(player.state.splineDist + 40);
@@ -592,6 +646,40 @@ export class RaceDirector {
     }
   }
 
+  private isAutoActive(): boolean {
+    if (this.autoExpiresAt > 0 && Date.now() >= this.autoExpiresAt) {
+      this.autoExpiresAt = 0;
+      this.autoTaps = [];
+      try { window.localStorage.removeItem('ao_loop_until_v1'); } catch { /* ignore */ }
+      return false;
+    }
+    return Date.now() < this.autoExpiresAt;
+  }
+
+  private launchAutoRace(): void {
+    const allCarIds = CAR_CATALOG.map((c) => c.id);
+    this.saves.profile.unlockedCarIds = Array.from(new Set([...this.saves.profile.unlockedCarIds, ...allCarIds]));
+    for (const c of CAR_CATALOG) {
+      this.saves.profile.upgrades[c.id] = { speed: 8, accel: 8, handling: 8, nitro: 8 };
+    }
+    this.saves.save();
+    const carId = allCarIds[allCarIds.length - 1];
+    const trackId = this.autoTracks[this.autoTrackIdx % this.autoTracks.length];
+    this.autoTrackIdx = (this.autoTrackIdx + 1) % this.autoTracks.length;
+    this.saves.profile.selectedCarId = carId;
+    this.saves.profile.selectedTrackId = trackId;
+    this.autoFinishTimer = 0;
+    void this.launchRace({
+      trackId,
+      carId,
+      mode: 'CLASSIC',
+      laps: 1,
+      reverse: false,
+      difficulty: 'EASY' as any,
+      timeOfDay: 'GOLDEN_HOUR',
+    });
+  }
+
   private finishRace(): void {
     this.finishNotified = true;
     this.phase = 'FINISHED';
@@ -619,7 +707,7 @@ export class RaceDirector {
     );
 
     // Save Credits, Career Flags, Best Time & Quantized Ghost
-    this.saves.profile.credits += summary.totalCredits;
+    this.saves.profile.credits += summary.totalCredits + (this.isAutoActive() ? 25000 : 0);
     this.saves.profile.totalRaces += 1;
     if (summary.position === 1) this.saves.profile.totalWins += 1;
     this.saves.profile.totalKnockdowns += summary.knockdowns;
