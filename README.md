@@ -1,52 +1,63 @@
-# APEX OVERDRIVE — Built by Nityant Singhal
+<p align="center">
+  <img src="screenshots/banner.svg" alt="APEX OVERDRIVE — 3D Arcade Hypercar Racing PWA" width="100%" />
+</p>
 
-[![Play Live](https://img.shields.io/badge/▶_Play_Live-GitHub_Pages-e5b869?style=for-the-badge)](https://nityant-singhal.github.io/apex-overdrive/)
-[![Cars](https://img.shields.io/badge/Hypercars-12_(D_→_S)-2ec5ff?style=for-the-badge)](#garage--12-hypercars)
-[![Circuits](https://img.shields.io/badge/Circuits-6_Global_(12_Layouts)-22c55e?style=for-the-badge)](#global-circuits--5-game-modes)
-[![Bundle](https://img.shields.io/badge/PWA_Bundle-0.67_MB-a855f7?style=for-the-badge)](#technical-highlights)
-[![Tests](https://img.shields.io/badge/Tests-12%2F12_Passing-16a34a?style=for-the-badge)](#how-to-run-locally)
+<p align="center">
+  <a href="https://nityant-singhal.github.io/apex-overdrive/"><img src="https://img.shields.io/badge/▶_Play_Live-E5B869?style=for-the-badge&logoColor=050814" alt="Play Live" /></a>
+  <img src="https://img.shields.io/badge/12_Hypercars_(D_→_S)-0F172A?style=for-the-badge&color=0F172A" alt="12 Hypercars" />
+  <img src="https://img.shields.io/badge/6_Circuits_(12_Layouts)-0F172A?style=for-the-badge&color=0F172A" alt="6 Circuits" />
+  <img src="https://img.shields.io/badge/0.67_MB_Offline_PWA-0F172A?style=for-the-badge&color=0F172A" alt="0.67 MB PWA" />
+  <img src="https://img.shields.io/badge/Tests-12%2F12_Passing-16A34A?style=for-the-badge" alt="12/12 Tests Passing" />
+</p>
 
-A sleek, **sub-100 MB cross-platform 3D arcade hypercar racing game & offline PWA** built with **TypeScript, Three.js, Vite, custom GLSL shaders, and procedural Web Audio** — zero external asset downloads, zero paywalls, zero fuel timers, playable on **laptop & mobile**!
-
-> 🎮 **Play Live Now:** **[nityant-singhal.github.io/apex-overdrive](https://nityant-singhal.github.io/apex-overdrive/)** *(Installable on mobile via "Add to Home Screen" for full-screen offline play!)*
-
----
-
-## Preview
-
-### Golden Bay Sunset Race
-![APEX OVERDRIVE Gameplay](screenshots/apex-gameplay.png)
-
-### Game Highlights
-| Main Menu & 3D Showroom | Circuits & Modes (6 Tracks × 5 Modes) |
-|---|---|
-| ![APEX OVERDRIVE Home](screenshots/apex-home.png) | ![APEX OVERDRIVE Circuits & Modes](screenshots/apex-circuits.png) |
-
-| 12-Car Garage & Customization |
-|---|
-| ![APEX OVERDRIVE Garage](screenshots/apex-garage.png) |
+<p align="center">
+  A sleek, zero-paywall <strong>3D arcade hypercar racing game &amp; offline PWA</strong> built with <strong>TypeScript, Three.js, Vite, custom GLSL shaders, and procedural Web Audio</strong> — zero external assets, playable on <strong>laptop &amp; mobile</strong>.
+</p>
 
 ---
 
-## Key Features
-- **Custom 60 Hz Spline-Hybrid Arcade Physics:** Hyperbolic acceleration curve, **Air Top Speed Bonus** (`+48` to `+75 km/h`), drift-to-charge nitro (`+16` to `+26/s`), **Floaty / Punch Drift**, steering speed-loss control, and off-track run-offs neutralized by **Blue Perfect Nitro**.
-- **4-Tier Nitro & Shockwave FSM:**
-  - **Yellow (Single Tap)** — Longest steady burn & activates the dynamic **Blue Perfect Zone**
-  - **Blue (Perfect Nitro)** — Tap inside the cyan zone to cut steering drag & ignore off-road slowdown
-  - **Orange (Double-Tap < 100%)** — High-accel burst ideal for ramps & steep climbs
-  - **Shockwave (Double-Tap at 100%)** — Full-bar plasma energy dome, max burst, and **knockdown immunity**
-- **Airborne Stunts & Combat:** Curved **Barrel-Roll ramps**, **Flat Launch ramps**, **360° Ground Spin / Airborne Flat Spin**, smart landing assist (`±65°`), wall-scrape/wallride sparks, Tier 1–5 knockdown priority, destructible props, and **12-car traffic pool** with **Near Miss** (`+12` nitro).
-- **Dual Controls (Laptop + Mobile):** Switch anytime between **Manual** (Keyboard, Gamepad, Touch Pads, Gyro Tilt with calibration) and **TouchDrive** (semi-auto spline pathing with projected split-route branch icons!).
-- **Dynamic Day / Sunset / Night / Dynamic Sky:** Smooth live atmospheric transitions with sky-dome gradients, fog, ambient lighting, and illuminated city towers.
-- **100% Fair Offline Progression:** Zero fuel limits, zero microtransactions, 30-event Career mode, **15 Hz `Int16Array` quantized Ghost Replays** (`IndexedDB`), and **Base64 Save Export/Import** for instant Laptop ↔ Mobile sync.
+## Gallery
+
+<p align="center">
+  <img src="screenshots/apex-gameplay.png" alt="Golden Bay Sunset Race Gameplay" width="96%" />
+  <br/><sub><strong>Golden Bay — Sunset Race</strong> · 4-tier nitro, ramps &amp; arcade spline physics</sub>
+</p>
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="screenshots/apex-home.png" alt="APEX OVERDRIVE Main Menu & 3D Showroom" width="100%" />
+      <br/><sub><strong>Main Menu &amp; 3D Showroom</strong></sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="screenshots/apex-circuits.png" alt="Circuits & Modes — 6 Tracks x 5 Modes" width="100%" />
+      <br/><sub><strong>Circuits &amp; Modes</strong> · 6 global tracks × 5 modes</sub>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <img src="screenshots/apex-garage.png" alt="12-Car Garage & Customization" width="84%" />
+      <br/><sub><strong>12-Car Garage &amp; Customization</strong> · 16 paints, 4 GLSL finishes, rims, calipers &amp; underglow</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Highlights
+
+- **Custom 60 Hz Spline-Hybrid Physics** — Hyperbolic acceleration, **Air Top Speed Bonus** (`+48` to `+75 km/h`), drift-to-charge nitro, **Floaty / Punch Drift**, and Blue Perfect Nitro off-road immunity.
+- **4-Tier Nitro & Shockwave FSM** — Yellow (steady burn) → Blue (Perfect Nitro) → Orange (high-accel burst) → **Shockwave** (full-bar plasma dome & knockdown immunity).
+- **Airborne Stunts & Traffic** — Barrel-roll ramps, flat launch ramps, 360° spins, wallride sparks, Tier 1–5 knockdown priority, and 12-car traffic with Near Miss bonuses.
+- **Dual Controls** — Switch anytime between **Manual** (Keyboard, Gamepad, Touch, Gyro Tilt) and **TouchDrive** (semi-auto spline routing with branch icons).
+- **Dynamic Skies & Fair Progression** — Day / Sunset / Night transitions, 30 Career events, 15 Hz quantized **Ghost Replays** (`IndexedDB`), and Base64 Save Export/Import.
 
 ---
 
 ## Garage — 12 Hypercars
-Classes **D → S**, each with **8-stage upgrades** (Speed, Acceleration, Handling, Nitro), **16 metallic paints**, **4 GLSL finishes** (`GLOSS`, `METALLIC`, `MATTE`, `IRIDESCENT`), rim/caliper/underglow colors, and livery stripes:
 
 | Class | Cars |
-|---|---|
+| :--- | :--- |
 | **D** | *Veloce E-Pulse* (Starter), *Zenith Type-X*, *Vortex Aero R* |
 | **C** | *Corsa Stradale*, *Kurokai GT-R*, *Tempesta Evo* |
 | **B** | *Solaris V10*, *Valkyrie Track* |
@@ -55,57 +66,50 @@ Classes **D → S**, each with **8-stage upgrades** (Speed, Acceleration, Handli
 
 ---
 
-## Global Circuits & 5 Game Modes
-**6 Circuits** (playable **Normal & Reverse** = **12 layouts**):
-- **Golden Bay** (San Francisco) — Sunset bay bridges & waterfront pier shortcuts
-- **Giza Sands** (Cairo) — Desert dunes, temple tunnels & sandy Blue-Nitro bypasses
-- **Himalayan Ridge** (High Peaks) — Glacial cliffs, ice caves & chasm leaps
-- **Neon Pudong** (Shanghai) — Rain-slicked skyscrapers & elevated decks
-- **Kyoto Harbor** (Kansai) — Twilight sakura S-curves & dockland alleys
-- **Alpine Nightfall** (Northern Fjords) — Moonlit aurora sky & 450 km/h tunnel straights
+## Global Circuits & Modes
 
-**5 Race Modes:** `CLASSIC` • `TIME ATTACK` *(with personal-best Ghost Car)* • `KNOCKDOWN FRENZY` • `INTERCEPTOR PURSUIT` • `SLIPSTREAM`  
-**Career:** 5 progressive Chapters × 6 events = **30 Career Events** with 3 challenge flags each.
+**6 Circuits** *(Normal & Reverse = 12 layouts)*: **Golden Bay** · **Giza Sands** · **Himalayan Ridge** · **Neon Pudong** · **Kyoto Harbor** · **Alpine Nightfall**
+
+**5 Race Modes**: `CLASSIC` · `TIME ATTACK` *(Ghost Car)* · `KNOCKDOWN FRENZY` · `INTERCEPTOR PURSUIT` · `SLIPSTREAM`
 
 ---
 
 ## Controls
+
 | Action | Laptop Keyboard | Mobile / TouchDrive |
-|---|---|---|
-| **Steer** | `A / D` or `← / →` *(Auto-Accel ON by default)* | Touch pads / Tilt / Route tap |
+| :--- | :--- | :--- |
+| **Steer** | `A / D` or `← / →` *(Auto-Accel ON)* | Touch pads / Tilt / Route tap |
 | **Drift / Brake** | Hold `S / ↓ / Space` | Hold `DRIFT / 360` pad |
 | **360° Spin / Flat Spin** | Double-tap Brake (or `C`) | Double-tap `DRIFT / 360` pad |
 | **Nitro / Perfect Nitro** | `Shift` (or `N`) | Tap `NITRO` pad |
 | **Shockwave (at 100%)** | Double-tap `Shift` | Double-tap `NITRO` pad |
-| **Cycle Camera / Pause** | `V` / `Esc` or `P` | HUD buttons |
+| **Camera / Pause** | `V` / `Esc` or `P` | HUD buttons |
 
 ---
 
 ## Technical Highlights
-- **Ultra-Light Footprint:** Total production PWA build is **`0.67 MB`** (gzipped **`~179 KB`**) — strictly gated under **95 MB** by `tests/verify-build.mjs`.
-- **Custom GLSL Shaders:** Procedural clearcoat Fresnel car paint (`IRIDESCENT` shift), animated plasma exhaust cones, Shockwave energy sphere, and atmospheric sky domes.
-- **Procedural Web Audio & Adaptive Music:** 6-speed virtual gearbox with upshift backfire pops, turbo whine, tire screech, Shockwave sub-bass drop, and a **132 BPM 3-stem synthwave sequencer** (`GARAGE` / `RACE` / `OVERDRIVE`).
-- **Automated Verification:** Headless **Vitest** physics & spline suite (`12/12` passing) + **GitHub Actions CI/CD** auto-deploying to GitHub Pages on every push to `main`.
 
----
+- **Ultra-Light Build** — `0.67 MB` total PWA (`~179 KB` gzipped), strictly gated under `95 MB` by `tests/verify-build.mjs`.
+- **Custom GLSL & Audio** — Fresnel clearcoat car paint, animated plasma exhaust, Shockwave dome, 6-speed gearbox synth, and a 132 BPM 3-stem synthwave sequencer.
+- **Verified CI/CD** — Headless **Vitest** suite (`12/12` passing) + auto-deploy to GitHub Pages via GitHub Actions.
 
-## How to Run Locally
 ```bash
 git clone https://github.com/Nityant-Singhal/apex-overdrive.git
 cd apex-overdrive
 npm install
-npm run dev      # Start local server (http://localhost:5174)
-npm test         # Run 12 Vitest physics & spline tests
-npm run build    # Type-check + production PWA build into dist/
-npm run verify   # Verify dist/ stays strictly under 95 MB
+npm run dev      # http://localhost:5174
+npm test         # 12 Vitest physics & spline tests
+npm run build    # Type-check + production PWA build
+npm run verify   # Enforce bundle size budget
 ```
 
 ---
 
-## Connect with the Creator
-- **GitHub:** [github.com/Nityant-Singhal](https://github.com/Nityant-Singhal)
-- **Instagram:** [@nityant.singhal](https://www.instagram.com/nityant.singhal/?hl=en)
-- **More Games:** [PocketPlay Arcade](https://nityant-singhal.github.io/pocketplay/) • [Mob Rules 3D](https://nityant-singhal.github.io/mob-rules-3d/)
+<p align="center">
+  <a href="https://github.com/Nityant-Singhal"><img src="https://img.shields.io/badge/GitHub-Nityant--Singhal-0F172A?style=flat-square&logo=github" alt="GitHub" /></a>
+  <a href="https://www.instagram.com/nityant.singhal/?hl=en"><img src="https://img.shields.io/badge/Instagram-@nityant.singhal-0F172A?style=flat-square&logo=instagram&logoColor=F472B6" alt="Instagram" /></a>
+  <a href="https://nityant-singhal.github.io/pocketplay/"><img src="https://img.shields.io/badge/More-PocketPlay_Arcade-0F172A?style=flat-square" alt="PocketPlay" /></a>
+  <a href="https://nityant-singhal.github.io/mob-rules-3d/"><img src="https://img.shields.io/badge/More-Mob_Rules_3D-0F172A?style=flat-square" alt="Mob Rules 3D" /></a>
+</p>
 
----
-*Copyright © 2026 **Nityant Singhal**. All Rights Reserved.*
+<p align="center"><sub>Copyright © 2026 <strong>Nityant Singhal</strong>. All Rights Reserved.</sub></p>
